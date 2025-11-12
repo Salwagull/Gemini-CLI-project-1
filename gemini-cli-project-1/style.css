@@ -1,0 +1,231 @@
+/* --- Global Styles & Fonts --- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #6d28d9, #2dd4bf);
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+.container {
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* --- Header & Navigation --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    position: relative;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.25rem;
+    font-weight: 500;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 35px;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+}
+
+.main-nav a:hover {
+    opacity: 0.8;
+}
+
+.auth-buttons button {
+    border: 1px solid white;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.auth-buttons .btn-signup {
+    background-color: #8b5cf6;
+    color: white;
+    border-color: #8b5cf6;
+    margin-right: 10px;
+}
+
+.auth-buttons .btn-login {
+    background-color: white;
+    color: #4f46e5;
+    border-color: white;
+}
+
+.auth-buttons .btn-signup:hover {
+    background-color: #7c3aed;
+}
+
+.auth-buttons .btn-login:hover {
+    background-color: #f0f0f0;
+}
+
+.hamburger-menu {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 101;
+}
+
+.hamburger-menu span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+    transition: all 0.3s ease-in-out;
+}
+
+/* --- Hero Section --- */
+.hero {
+    text-align: center;
+    padding: 60px 0;
+}
+
+.hero h1 {
+    font-size: 5.5rem;
+    font-weight: 700;
+    margin: 0 0 20px;
+    line-height: 1.15;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    max-width: 650px;
+    margin: 20px auto 40px;
+    line-height: 1.6;
+}
+
+.cta-buttons button {
+    padding: 18px 35px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin: 0 10px;
+    border: 2px solid transparent;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.cta-buttons button:hover {
+    transform: translateY(-2px);
+}
+
+.btn-cta-primary {
+    background-color: white;
+    color: #1f2937;
+}
+
+.btn-cta-secondary {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: white;
+    border-color: white;
+}
+
+/* --- Decorative Elements --- */
+.decorations {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 500px;
+    height: 80px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.shape {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    position: absolute;
+    bottom: 20px;
+}
+
+.shape1 { width: 80px; height: 80px; transform: rotate(30deg); background: #f472b6; left: 15%; bottom: -20px; }
+.shape2 { width: 60px; height: 40px; transform: rotate(-25deg); background: #60a5fa; left: 45%; }
+.shape3 { width: 50px; height: 50px; transform: rotate(10deg); background: #c084fc; left: 70%; bottom: 30px; }
+.shape4 { font-size: 1.5rem; background: #fff; color: #333; padding: 5px 15px; border-radius: 8px; left: 30%; bottom: 10px; }
+.shape5 { font-size: 3rem; background: none; right: 10%; bottom: -10px; }
+
+
+/* --- Responsive Design --- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .main-nav { display: none; }
+    .auth-buttons { display: none; }
+    .hamburger-menu { display: block; }
+
+    .main-nav.active {
+        display: flex;
+        position: absolute;
+        top: 100px;
+        right: 5%;
+        background-color: rgba(0, 0, 0, 0.8);
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    .main-nav.active ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hamburger-menu.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger-menu.active span:nth-child(2) { opacity: 0; }
+    .hamburger-menu.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+
+    .hero h1 { font-size: 4.5rem; }
+    .hero p { font-size: 1.15rem; }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .hero { padding: 40px 0; }
+    .hero h1 { font-size: 3rem; }
+    .hero p { font-size: 1rem; }
+
+    .cta-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .cta-buttons button {
+        width: 80%;
+        margin: 0;
+    }
+    
+    .decorations {
+        max-width: 90%;
+    }
+}
